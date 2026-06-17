@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset=<!DOCTYPE html>"UTF-8">
+<title>Medinova - Smart Care for a Better Life</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+
+  background-image: url("https://images.unsplash.com/photo-1579684385127-1ef15d508118");
+  background-size: cover;
+  background-position: center;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* DARK OVERLAY */
+.overlay {
+  background: rgba(0,0,0,0.65);
+  height: 100vh;
+  width: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+}
+
+/* FLOATING MEDICINE */
+.medicine {
+  position: absolute;
+  font-size: 28px;
+  animation: float 10s linear infinite;
+  opacity: 0.7;
+  z-index: 1;
+}
+
+@keyframes float {
+  0% { transform: translateY(100vh) rotate(0deg); }
+  100% { transform: translateY(-100vh) rotate(360deg); }
+}
+
+.m1 { left: 10%; }
+.m2 { left: 25%; animation-delay: 2s; }
+.m3 { left: 50%; animation-delay: 4s; }
+.m4 { left: 70%; animation-delay: 1s; }
+.m5 { left: 85%; animation-delay: 3s; }
+
+/* CENTER */
+.center {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+/* BOX */
+.box {
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(12px);
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 0 0 25px rgba(0,0,0,0.4);
+  color: white;
+}
+
+/* LOGIN */
+.login-box {
+  width: 330px;
+  text-align: center;
+}
+
+/* INPUT */
+input {
+  width: 90%;
+  padding: 10px;
+  margin: 10px 0;
+  border: none;
+  border-radius: 8px;
+  outline: none;
+}
+
+/* BUTTON */
+button {
+  padding: 10px 15px;
+  background: #00c2a8;
+  border: none;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #009e8a;
+}
+
+/* DASHBOARD */
+.dashboard {
+  display: none;
+  padding: 20px;
+  color: white;
+  position: relative;
+  z-index: 2;
+}
+
+h1 {
+  text-align: center;
+}
+
+/* TABLE */
+table {
+  width: 90%;
+  margin: auto;
+  border-collapse: collapse;
+  background: rgba(255,255,255,0.12);
+}
+
+th, td {
+  padding: 12px;
+  border: 1px solid rgba(255,255,255,0.2);
+  text-align: center;
+}
+
+.expired { background: rgba(255,0,0,0.4); }
+.warning { background: rgba(255,255,0,0.3); color: black; }
+
+.logout {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+  background: red;
+}
+</style>
+</head>
+
+<body>
+
+<div class="overlay"></div>
+
+<!-- 💊 Floating Medicines -->
+<div class="medicine m1">💊</div>
+<div class="medicine m2">💉</div>
+<div class="medicine m3">🩺</div>
+<div class="medicine m4">💊</div>
+<div class="medicine m5">💉</div>
+
+<!-- LOGIN PAGE -->
+<div class="center" id="loginPage">
+  <div class="login-box box">
+    <h2>🏥 Medinova</h2>
+    <p>Smart Care for a Better Life</p>
+
+    <input type="text" id="user" placeholder="Username">
+    <input type="password" id="pass" placeholder="Password">
+    <button onclick="login()">Login</button>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div class="dashboard" id="dashboard">
+
+  <button class="logout" onclick="logout()">Logout</button>
+
+  <h1>💊 Medinova Dashboard</h1>
+
+  <!-- MEDICINE EXPIRY -->
+  <div class="box" style="width:80%; margin:auto; text-align:center;">
+    <h4>Medicine Expiry Tracker</h4>
+    <input type="text" id="medName" placeholder="Medicine Name">
+    <input type="date" id="expDate">
+    <button onclick="addMedicine()">Add</button>
+  </div>
+
+  <br>
+
+  <table>
+    <thead> 
+      <tr>
+    <th>Medicine</th>
+    <th>Expiry Date</th>
+    <th>Status</th>
+    <th>Action</th>
+     </tr>
+    </thead>
+    <tbody id="medList"></tbody>
+  </table>
+
+
+
+<div class="box" style="width:80%; margin:auto; text-align:center;">
+    <h2>📦 Medicine Stock Management</h2>
+
+    <input type="text" id="stockMedicine" placeholder="Medicine Name">
+    <input type="number" id="stockQty" placeholder="Stock Quantity">
+
+    <button onclick="addStock()">Add Stock</button>
+
+    <br><br>
+
+    <input type="text" id="stockName" placeholder="Search Medicine">
+
+    <button onclick="checkStock()">Check Stock</button>
+
+    <h3 id="stockResult"></h3>
+</div>
+
+</div> <!-- dashboard end -->
+
+  
+
+</div>
+
+<script>
+
+/* LOGIN */
+function login() {
+  let u = document.getElementById("user").value;
+  let p = document.getElementById("pass").value;
+
+  if (u === "admin" && p === "1234") {
+    document.getElementById("loginPage").style.display = "none";
+    document.getElementById("dashboard").style.display = "block";
+  } else {
+    alert("Invalid Login ❌");
+  }
+}
+
+/* LOGOUT */
+function logout() {
+  document.getElementById("loginPage").style.display = "flex";
+  document.getElementById("dashboard").style.display = "none";
+}
+
+/* EXPIRY TRACKER */
+function addMedicine() {
+  let name = document.getElementById("medName").value;
+  let date = document.getElementById("expDate").value;
+
+  if (!name || !date) return alert("Enter details");
+
+  let table = document.getElementById("medList");
+  let row = table.insertRow();
+
+  let today = new Date();
+  let exp = new Date(date);
+
+  let diff = Math.ceil((exp - today) / (1000 * 60 * 60 * 24));
+
+  let status = "";
+  let cls = "";
+
+  if (diff < 0) {
+    status = "Expired ❌";
+    cls = "expired";
+  } else if (diff <= 7) {
+    status = "Near Expiry ⚠️";
+    cls = "warning";
+  } else {
+    status = "Safe ✅";
+  }
+
+  row.className = cls;
+  row.innerHTML = `
+    <td>${name}</td>
+    <td>${date}</td>
+    <td>${status}</td>
+    <td>
+        <button onclick="this.parentElement.parentElement.remove()"
+        style="background:red;color:white;border:none;padding:5px 10px;border-radius:5px;">
+        Delete
+        </button>
+    </td>
+`;
+}
+
+/* STOCK SYSTEM (STATIC DEMO) */
+let stockDB = {};
+
+function addStock() {
+
+    let med = document.getElementById("stockMedicine").value.toLowerCase();
+    let qty = parseInt(document.getElementById("stockQty").value);
+
+    if (med == "" || isNaN(qty)) {
+        alert("Enter Medicine Name and Quantity");
+        return;
+    }
+
+    stockDB[med] = qty;
+
+    alert("Stock Added Successfully ✅");
+
+    document.getElementById("stockMedicine").value = "";
+    document.getElementById("stockQty").value = "";
+}
+
+</script>
+
+</body>
+</html>
